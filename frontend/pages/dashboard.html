@@ -9,13 +9,30 @@
 </head>
 <body class="dashboard-page">
 
+  <!-- SIDEBAR TOGGLE (always visible) -->
+  <button id="sidebarToggle" onclick="toggleSidebar()" title="Masquer/Afficher le menu">&#8592;</button>
+
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-brand">&#9670; SiteBuilder</div>
     <nav class="sidebar-nav">
       <a href="dashboard.html" class="nav-item active">&#128196; Mes projets</a>
-      <a href="#" class="nav-item" id="newProjectBtn">&#43; Nouveau projet</a>
+      <div class="nav-item nav-group" onclick="toggleCommande()">
+        &#9881; Commande <span id="commandeArrow" class="nav-arrow">&#8595;</span>
+      </div>
+      <div id="commandeMenu" class="nav-submenu hidden">
+        <button class="submenu-item" onclick="undoAction()" title="Annuler">&#8592; Annuler</button>
+        <button class="submenu-item" onclick="redoAction()" title="Rétablir">&#8594; Rétablir</button>
+      </div>
     </nav>
+
+    <!-- Création rapide -->
+    <div class="quick-create">
+      <input type="text" id="quickName" placeholder="Nom du projet..." />
+      <button class="btn btn-primary btn-full" onclick="quickSave()">Enregistrer</button>
+      <div id="quickMsg" class="quick-msg"></div>
+    </div>
+
     <div class="sidebar-footer">
       <div class="user-info" id="userInfo">Chargement...</div>
       <button class="btn btn-outline btn-sm" onclick="logout()">Déconnexion</button>
@@ -24,23 +41,51 @@
 
   <!-- CONTENU PRINCIPAL -->
   <main class="dashboard-main">
-    <header class="dashboard-header">
-      <h1>Mes projets</h1>
-      <button class="btn btn-primary" onclick="openNewProjectModal()">&#43; Nouveau projet</button>
-    </header>
+    <!-- BOUTON AJOUTER PAGE -->
+    <div class="add-page-area">
+      <button class="btn-add-page" onclick="toggleColorPicker()">
+        <span>+</span> Ajouter une page
+      </button>
+      <div id="colorPicker" class="color-picker hidden">
+        <p class="color-label">Choisissez la couleur de la page</p>
+        <div class="color-circles" id="colorCircles"></div>
+      </div>
+    </div>
+
+    <!-- ZONE PAGE + OUTILS -->
+    <div id="pageZone" class="page-zone hidden">
+      <!-- Page colorée -->
+      <div id="pageCanvas" class="page-canvas"></div>
+
+      <!-- Panneau texte à droite -->
+      <aside class="text-panel">
+        <h4>Texte</h4>
+        <button class="btn btn-primary btn-full" onclick="activateTextTool()">+ Ajouter du texte</button>
+
+        <!-- Options texte (visibles après clic) -->
+        <div id="textOptions" class="text-options hidden">
+          <label>Couleur du texte</label>
+          <div class="text-color-circles" id="textColorCircles"></div>
+
+          <label style="margin-top:14px;display:block">Taille</label>
+          <div class="size-control">
+            <button onclick="changeSize(-2)">&#8595;</button>
+            <span id="sizeValue">20</span>px
+            <button onclick="changeSize(2)">&#8593;</button>
+          </div>
+
+          <label style="margin-top:14px;display:block">Texte</label>
+          <input type="text" id="textInput" placeholder="Tapez puis Entrée..." onkeydown="if(event.key==='Enter') addTextToPage()" />
+          <button class="btn btn-primary btn-full" style="margin-top:8px" onclick="addTextToPage()">Ajouter &#8629;</button>
+        </div>
+      </aside>
+    </div>
 
     <!-- Grille de projets -->
     <div id="projectsGrid" class="projects-grid">
       <div class="loading-state">Chargement de vos projets...</div>
     </div>
 
-    <!-- Etat vide -->
-    <div id="emptyState" class="empty-state hidden">
-      <div class="empty-icon">&#128196;</div>
-      <h3>Aucun projet pour l'instant</h3>
-      <p>Créez votre premier site web en quelques secondes !</p>
-      <button class="btn btn-primary" onclick="openNewProjectModal()">Créer mon premier site</button>
-    </div>
   </main>
 
   <!-- MODAL : Nouveau projet -->
@@ -70,6 +115,13 @@
         </div>
       </form>
     </div>
+  </div>
+
+  <!-- CORBEILLE FIXE -->
+  <div id="trashBin" class="trash-bin" title="Glissez un texte ici pour le supprimer">
+    <div class="trash-lid">&#9646;</div>
+    <div class="trash-body">&#128465;</div>
+    <span class="trash-label">Supprimer</span>
   </div>
 
   <script src="../js/api.js"></script>

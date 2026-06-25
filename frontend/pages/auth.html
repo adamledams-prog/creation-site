@@ -22,8 +22,8 @@
     <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
       <h2>Bon retour !</h2>
       <div class="form-group">
-        <label for="loginEmail">Email</label>
-        <input type="email" id="loginEmail" placeholder="vous@exemple.fr" required />
+        <label for="loginUsername">Nom d'utilisateur</label>
+        <input type="text" id="loginUsername" placeholder="monpseudo" required />
       </div>
       <div class="form-group">
         <label for="loginPassword">Mot de passe</label>
@@ -41,12 +41,8 @@
         <input type="text" id="regUsername" placeholder="monpseudo" required />
       </div>
       <div class="form-group">
-        <label for="regEmail">Email</label>
-        <input type="email" id="regEmail" placeholder="vous@exemple.fr" required />
-      </div>
-      <div class="form-group">
         <label for="regPassword">Mot de passe</label>
-        <input type="password" id="regPassword" placeholder="8 caractères minimum" required minlength="8" />
+        <input type="password" id="regPassword" placeholder="5 caractères minimum" required minlength="5" />
       </div>
       <div id="registerError" class="form-error hidden"></div>
       <button type="submit" class="btn btn-primary btn-full">Créer mon compte</button>

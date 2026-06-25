@@ -23,13 +23,13 @@ async function handleLogin(e) {
   const errorEl = document.getElementById('loginError');
   errorEl.classList.add('hidden');
 
-  const email = document.getElementById('loginEmail').value.trim();
+  const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value;
 
   try {
     const data = await apiFetch('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ username, password }),
     });
     setToken(data.token);
     setUser(data.user);
@@ -46,13 +46,12 @@ async function handleRegister(e) {
   errorEl.classList.add('hidden');
 
   const username = document.getElementById('regUsername').value.trim();
-  const email = document.getElementById('regEmail').value.trim();
   const password = document.getElementById('regPassword').value;
 
   try {
     const data = await apiFetch('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ username, email, password }),
+      body: JSON.stringify({ username, password }),
     });
     setToken(data.token);
     setUser(data.user);
