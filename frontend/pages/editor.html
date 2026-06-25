@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Éditeur – SiteBuilder</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/editor.css" />
+</head>
+<body class="editor-page">
+
+  <!-- TOOLBAR HAUT -->
+  <header class="editor-toolbar">
+    <div class="toolbar-left">
+      <a href="dashboard.html" class="btn btn-icon" title="Retour">&#8592;</a>
+      <span id="projectTitle" class="project-title">Mon projet</span>
+    </div>
+    <div class="toolbar-center">
+      <button class="view-btn active" onclick="setView('desktop')" title="Desktop">&#128421;</button>
+      <button class="view-btn" onclick="setView('tablet')" title="Tablette">&#128394;</button>
+      <button class="view-btn" onclick="setView('mobile')" title="Mobile">&#128241;</button>
+    </div>
+    <div class="toolbar-right">
+      <button class="btn btn-outline" onclick="saveProject()">&#128190; Sauvegarder</button>
+      <button class="btn btn-primary" onclick="publishProject()">&#127756; Publier</button>
+    </div>
+  </header>
+
+  <div class="editor-layout">
+
+    <!-- PANNEAU GAUCHE : Blocs disponibles -->
+    <aside class="blocks-panel">
+      <h3>Blocs</h3>
+      <div class="blocks-search">
+        <input type="text" placeholder="Rechercher un bloc..." id="blocksSearch" oninput="filterBlocks(this.value)" />
+      </div>
+      <div class="blocks-list" id="blocksList">
+
+        <div class="block-category">Structure</div>
+        <div class="block-item" draggable="true" data-type="section">
+          <span>&#9634;</span> Section
+        </div>
+        <div class="block-item" draggable="true" data-type="columns-2">
+          <span>&#9646;&#9646;</span> 2 colonnes
+        </div>
+        <div class="block-item" draggable="true" data-type="columns-3">
+          <span>&#9646;&#9646;&#9646;</span> 3 colonnes
+        </div>
+
+        <div class="block-category">Contenu</div>
+        <div class="block-item" draggable="true" data-type="heading">
+          <span>H</span> Titre
+        </div>
+        <div class="block-item" draggable="true" data-type="paragraph">
+          <span>P</span> Paragraphe
+        </div>
+        <div class="block-item" draggable="true" data-type="image">
+          <span>&#128247;</span> Image
+        </div>
+        <div class="block-item" draggable="true" data-type="button">
+          <span>&#9654;</span> Bouton
+        </div>
+        <div class="block-item" draggable="true" data-type="divider">
+          <span>&#8213;</span> Séparateur
+        </div>
+
+        <div class="block-category">Sections prêtes</div>
+        <div class="block-item" draggable="true" data-type="hero">
+          <span>&#9733;</span> Hero Banner
+        </div>
+        <div class="block-item" draggable="true" data-type="features">
+          <span>&#9638;</span> Fonctionnalités
+        </div>
+        <div class="block-item" draggable="true" data-type="contact-form">
+          <span>&#9993;</span> Formulaire contact
+        </div>
+        <div class="block-item" draggable="true" data-type="footer">
+          <span>&#9644;</span> Pied de page
+        </div>
+      </div>
+    </aside>
+
+    <!-- ZONE D'ÉDITION CENTRALE -->
+    <main class="canvas-wrapper">
+      <div class="canvas-frame" id="canvasFrame">
+        <div class="canvas" id="canvas" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+          <div class="canvas-placeholder" id="canvasPlaceholder">
+            <p>&#8679; Glissez des blocs ici pour commencer</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANNEAU DROIT : Propriétés -->
+    <aside class="properties-panel" id="propertiesPanel">
+      <h3>Propriétés</h3>
+      <div id="propertiesContent" class="properties-empty">
+        <p>Sélectionnez un bloc pour le modifier.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/editor.js"></script>
+</body>
+</html>

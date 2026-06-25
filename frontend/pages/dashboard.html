@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord – SiteBuilder</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">&#9670; SiteBuilder</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">&#128196; Mes projets</a>
+      <a href="#" class="nav-item" id="newProjectBtn">&#43; Nouveau projet</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="userInfo">Chargement...</div>
+      <button class="btn btn-outline btn-sm" onclick="logout()">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <h1>Mes projets</h1>
+      <button class="btn btn-primary" onclick="openNewProjectModal()">&#43; Nouveau projet</button>
+    </header>
+
+    <!-- Grille de projets -->
+    <div id="projectsGrid" class="projects-grid">
+      <div class="loading-state">Chargement de vos projets...</div>
+    </div>
+
+    <!-- Etat vide -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">&#128196;</div>
+      <h3>Aucun projet pour l'instant</h3>
+      <p>Créez votre premier site web en quelques secondes !</p>
+      <button class="btn btn-primary" onclick="openNewProjectModal()">Créer mon premier site</button>
+    </div>
+  </main>
+
+  <!-- MODAL : Nouveau projet -->
+  <div id="newProjectModal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Nouveau projet</h2>
+        <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+      </div>
+      <form onsubmit="createProject(event)">
+        <div class="form-group">
+          <label>Nom du projet</label>
+          <input type="text" id="projectName" placeholder="Mon super site" required />
+        </div>
+        <div class="form-group">
+          <label>Description (optionnel)</label>
+          <input type="text" id="projectDesc" placeholder="Une courte description..." />
+        </div>
+        <div class="form-group">
+          <label>Choisir un template</label>
+          <div id="templatePicker" class="template-picker">Chargement...</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary">Créer le projet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteBuilder – Créez votre site facilement</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="logo">&#9670;</span> SiteBuilder
+    </div>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#templates">Templates</a>
+      <a href="pages/auth.html" class="btn btn-outline">Connexion</a>
+      <a href="pages/auth.html?mode=register" class="btn btn-primary">Commencer</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Créez votre site web <span class="highlight">en quelques minutes</span></h1>
+      <p>Choisissez un template, personnalisez-le, publiez. C'est aussi simple que ça.</p>
+      <div class="hero-cta">
+        <a href="pages/auth.html?mode=register" class="btn btn-primary btn-lg">Créer mon site</a>
+        <a href="#templates" class="btn btn-outline btn-lg">Voir les templates</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="browser-content">
+          <div class="mock-hero"></div>
+          <div class="mock-section">
+            <div class="mock-line"></div>
+            <div class="mock-line short"></div>
+          </div>
+          <div class="mock-cards">
+            <div class="mock-card"></div>
+            <div class="mock-card"></div>
+            <div class="mock-card"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <h2>Tout ce qu'il vous faut</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#9998;</div>
+        <h3>Éditeur visuel</h3>
+        <p>Glissez, déposez et personnalisez chaque élément directement sur votre page.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#9638;</div>
+        <h3>Templates modernes</h3>
+        <p>Démarrez avec un design professionnel parmi notre sélection de templates.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128241;</div>
+        <h3>100% Responsive</h3>
+        <p>Votre site est automatiquement optimisé pour mobile, tablette et desktop.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128279;</div>
+        <h3>Publication rapide</h3>
+        <p>Publiez votre site en un clic et partagez-le avec le monde entier.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES PREVIEW -->
+  <section id="templates" class="templates-preview">
+    <h2>Choisissez votre template</h2>
+    <p class="subtitle">Des designs pensés pour tous les besoins</p>
+    <div class="templates-grid" id="templatesGrid">
+      <!-- Chargé dynamiquement via JS -->
+    </div>
+    <a href="pages/auth.html?mode=register" class="btn btn-primary">Voir tous les templates</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo">&#9670;</span> SiteBuilder
+        <p>Créez votre présence en ligne facilement.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Produit</h4>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#templates">Templates</a>
+      </div>
+      <div class="footer-links">
+        <h4>Compte</h4>
+        <a href="pages/auth.html">Connexion</a>
+        <a href="pages/auth.html?mode=register">Inscription</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 SiteBuilder. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
